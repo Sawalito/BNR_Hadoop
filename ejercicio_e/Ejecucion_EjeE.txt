@@ -1,0 +1,20 @@
+
+#Python
+
+cat regqoe100.csv | python3 mapper_e.py | sort | python3 reducer_e.py | python3 mapper_e2.py | sort | python3 reducer_e2.py
+
+# Ejecución de Hadoop  secuencial, corra los comandos en el orden de aparición 
+
+hadoop jar /opt/hadoop-3.4.2/share/hadoop/tools/lib/hadoop-streaming-*.jar \
+-input regqoe100.csv -output Result_E \
+-mapper "python3 mapper_e.py" -reducer "python3 reducer_e.py"
+
+
+hadoop jar /opt/hadoop-3.4.2/share/hadoop/tools/lib/hadoop-streaming-*.jar \
+-file mapper_e2.py \
+-file reducer_e2.py \
+-input Result_E \
+-output Result_Efinal \
+-mapper "python3 mapper_e2.py" \
+-reducer "python3 reducer_e2.py" \
+-numReduceTasks 1 

@@ -1,0 +1,9 @@
+#Para el pipeline de datos de python
+
+cat regqoe100.csv | python3 mapper_b.py | sort | python3 reducer_b.py 
+
+#Para hadoop
+
+hadoop jar /opt/hadoop-3.4.2/share/hadoop/tools/lib/hadoop-streaming-*.jar \
+-input regqoe100.csv -output Result_B \
+-mapper "python3 mapper_b.py" -reducer "python3 reducer_b.py"

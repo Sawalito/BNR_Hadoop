@@ -1,0 +1,18 @@
+#Python
+
+cat regqoe100.csv | python3 mapper_i.py | sort | python3 reducer_i.py | python3 mapper_i2.py | sort | python3 reducer_i2.py 
+
+# Hadoop
+hadoop jar  /opt/hadoop-3.4.2/share/hadoop/tools/lib/hadoop-streaming-*.jar \
+-file mapper_i.py -file reducer_i.py \
+-input regqoe100.csv -output Result_I \
+-mapper "python3 mapper_i.py" -reducer "python3 reducer_i.py"
+
+hadoop jar /opt/hadoop-3.4.2/share/hadoop/tools/lib/hadoop-streaming-*.jar \
+-file mapper_i2.py \
+-file reducer_i2.py \
+-input Result_I \
+-output Result_Ifinal \
+-mapper "python3 mapper_i2.py" \
+-reducer "python3 reducer_i2.py" \
+-numReduceTasks 1

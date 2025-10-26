@@ -1,0 +1,11 @@
+#Ejecucion para el pipline de datos de python
+
+cat regqoe100.csv | python3 mapper_a.py | sort | python3 reducer_a.py  
+
+
+
+#Ejecucion para hadoop 
+
+hadoop jar /opt/hadoop-3.4.2/share/hadoop/tools/lib/hadoop-streaming-*.jar \
+-input regqoe100.csv -output Result_A \
+-mapper "python3 mapper_a.py" -reducer "python3 reducer_a.py"
